@@ -1,0 +1,37 @@
+{
+    "version": "0.44.0",
+    "description": "Independent Jai toolchain with compiler, language server, formatter and linter",
+    "homepage": "https://github.com/matteopolak/jacket",
+    "license": {
+        "identifier": "AGPL-3.0-or-later",
+        "url": "https://github.com/matteopolak/jacket/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/matteopolak/jacket/releases/download/v0.44.0/jacket-windows-x64.zip",
+            "hash": "81267ba9ab9000692034611bfaf5371b9326a4db54c45ff1d71449d92ce0f82a",
+            "extract_dir": "jacket-windows-x64"
+        }
+    },
+    "bin": [
+        "jacket.exe",
+        "jaic.exe",
+        "jailsp.exe",
+        "jailint.exe",
+        "jaifmt.exe"
+    ],
+    "notes": [
+        "The standard library is included in the installation.",
+        "The standard library is available under MIT OR Apache-2.0.",
+        "The compiler is distributed under AGPL-3.0-or-later with a runtime library exception."
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/matteopolak/jacket/releases/download/v$version/jacket-windows-x64.zip",
+                "extract_dir": "jacket-windows-x64"
+            }
+        }
+    }
+}
