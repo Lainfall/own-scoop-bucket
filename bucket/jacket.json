@@ -1,5 +1,5 @@
 {
-    "version": "0.45.0",
+    "version": "0.46.0",
     "description": "Independent Jai toolchain with compiler, language server, formatter and linter",
     "homepage": "https://github.com/matteopolak/jacket",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/matteopolak/jacket/releases/download/v0.45.0/jacket-windows-x64.zip",
-            "hash": "74eb6e07a27b4863a916fcaf31af1b7b703bd995cd01ca8399bc8bc4087e8607",
+            "url": "https://github.com/matteopolak/jacket/releases/download/v0.46.0/jacket-windows-x64.zip",
+            "hash": "6463e6581e4ceffea16bfaee2b21a138255775aa2dad4ababa91f0bb118191ab",
             "extract_dir": "jacket-windows-x64"
         }
     },
