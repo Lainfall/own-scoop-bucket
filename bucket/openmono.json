@@ -6,7 +6,7 @@
         "identifier": "OFL-1.1",
         "url": "https://github.com/anomalyco/openmono/blob/main/OFL.txt"
     },
-    "url": "https://github.com/anomalyco/openmono/releases/download/v$version/OpenMono-$version.zip",
+    "url": "https://github.com/anomalyco/openmono/releases/download/v1.002/OpenMono-1.002.zip",
     "hash": "2B07D38113893D8CAC6398AB05D27F360AB505D0A413EB1834DF0DA3DED1613B",
     "installer": {
         "script": [
