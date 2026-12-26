@@ -21,6 +21,7 @@ scoop install lainfall/jacket
 | Application | Description |
 |---|---|
 | [Jacket](https://github.com/matteopolak/jacket) | Jai toolchain manager, compiler, formatter, linter and language server |
+| [Blood](https://github.com/anomalyco/blood) | Systems programming language that compiles to native code and WebAssembly |
 
 ## Updating
 

@@ -1,0 +1,31 @@
+{
+    "version": "0.0.24",
+    "description": "A stupidly fast systems programming language that compiles to native code and WebAssembly",
+    "homepage": "https://github.com/anomalyco/blood",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/anomalyco/blood/blob/v0.0.24/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/anomalyco/blood/releases/download/v0.0.24/blood-0.0.24-windows-x86_64.zip",
+            "hash": "4ccd1918b849cb54553112a2b00e8241a4e9b2b5f195dd6adef20937a86e1ab2"
+        }
+    },
+    "bin": [
+        "bin\\blood.exe",
+        "bin\\bdev.exe"
+    ],
+    "notes": [
+        "Windows support is experimental and requires LLVM/Clang and the Windows SDK; see https://github.com/anomalyco/blood/blob/v0.0.24/docs/windows-bootstrap.md",
+        "Blood stores its cache in %LOCALAPPDATA%\\blood."
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/anomalyco/blood/releases/download/v$version/blood-$version-windows-x86_64.zip"
+            }
+        }
+    }
+}
