@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0-dev.123+2a50c925bba0",
+  "description": "The Silk compiler and toolchain manager",
+  "homepage": "https://github.com/silk-lang/silk",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/silk-lang/silk/releases/download/v0.1.0-dev.123%2B2a50c925bba0/silk-0.1.0-dev.123%2B2a50c925bba0-x86_64-pc-windows-msvc.zip",
+      "hash": "cf0434d55370370ab0b2730ef7439d2aa8e049fb130c853bf07ec1d0cbdfe870",
+      "extract_dir": "silk-0.1.0-dev.123+2a50c925bba0-x86_64-pc-windows-msvc"
+    }
+  },
+  "bin": [
+    "bin/silk.exe",
+    "bin/silkc.exe"
+  ],
+  "notes": "Building programs requires LLVM 22 or newer on PATH, or SILK_CLANG set to clang.exe.",
+  "checkver": {
+    "github": "https://github.com/silk-lang/silk"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/silk-lang/silk/releases/download/v$version/silk-$version-x86_64-pc-windows-msvc.zip",
+        "extract_dir": "silk-$version-x86_64-pc-windows-msvc"
+      }
+    }
+  }
+}
