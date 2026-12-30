@@ -1,0 +1,54 @@
+{
+    "version": "0.3.0",
+    "description": "Compiler backend and shared build cache for Rust, C, C++, Zig, Go, Swift, Blood, and Objective-C/C++",
+    "homepage": "https://github.com/0xtlt/forge",
+    "license": {
+        "identifier": "MIT|Apache-2.0",
+        "url": "https://github.com/0xtlt/forge#license"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/0xtlt/forge/releases/download/v0.3.0/forge-v0.3.0-x86_64-pc-windows-msvc.tar.gz",
+            "hash": "3bb2cedaa376d4e7dc5ddaf18bcce19fee4857116dd26e8ece3187c8da981367"
+        }
+    },
+    "bin": [
+        "bin\\forge.exe",
+        ["bin\\forge.exe", "rforge"]
+    ],
+    "env_set": {
+        "FORGE_HOME": "$persist_dir",
+        "FORGE_EXPERIMENTAL_WINDOWS": "1"
+    },
+    "installer": {
+        "script": [
+            "New-Item -ItemType Directory -Force -Path \"$persist_dir\" | Out-Null",
+            "if (Test-Path \"$persist_dir\\backend\") { Remove-Item \"$persist_dir\\backend\" -Recurse -Force }",
+            "Copy-Item \"$dir\\backend\" \"$persist_dir\\backend\" -Recurse -Force"
+        ]
+    },
+    "post_install": [
+        "& \"$dir\\bin\\forge.exe\" setup --no-download",
+        "if ($LASTEXITCODE -ne 0) { Write-Host \"Forge backend markers were not written; install a matching Rust toolchain and rerun 'forge setup --no-download'.\" }"
+    ],
+    "notes": [
+        "Windows support is experimental and x64 only.",
+        "To compile Rust, install rustup with a matching MSVC toolchain (bundled plugins: Rust 1.101.0, 1.100.1, 1.99.1, nightly-2026-11-13) and the Visual Studio C++ Build Tools (MSVC and Windows SDK); run 'forge doctor'.",
+        "Forge stores its plugins, cache, and configuration in Scoop's persist directory (persist\\forge); uninstalling keeps this data unless --purge is used.",
+        "If no matching Rust toolchain was available during setup, install one and rerun 'forge setup --no-download'.",
+        "Use 'rforge' if another 'forge' executable, such as Foundry's, is also installed.",
+        "Do not run 'forge self-update' under Scoop; update with 'scoop update forge'."
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/0xtlt/forge/releases/download/v$version/forge-v$version-x86_64-pc-windows-msvc.tar.gz"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}
