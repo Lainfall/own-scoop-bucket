@@ -1,0 +1,43 @@
+{
+    "version": "3.6.1",
+    "description": "Genshin Impact FPS unlocker that removes the 60 FPS cap",
+    "homepage": "https://github.com/34736384/genshin-fps-unlock",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/34736384/genshin-fps-unlock/blob/netcore/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/34736384/genshin-fps-unlock/releases/download/v3.6.1/unlockfps_nc_signed.exe",
+            "hash": "9112fbe64c1cba4a1537c4467ad153d9d37b2d50fad5a70de6a10cb8f09bbf8d"
+        }
+    },
+    "bin": [
+        [
+            "unlockfps_nc_signed.exe",
+            "fpsunlocker"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "unlockfps_nc_signed.exe",
+            "Genshin FPS Unlock"
+        ]
+    ],
+    "persist": "fps_config.json",
+    "pre_install": "if (!(Test-Path \"$dir\\fps_config.json\")) { New-Item \"$dir\\fps_config.json\" -ItemType File -Force | Out-Null }",
+    "notes": [
+        "Requires the .NET Desktop Runtime 8.0 (x64): https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.0-windows-x64-installer",
+        "The app elevates itself via UAC; on first run it locates the game through the registry or asks you to browse to it. Keep the game closed before starting, and leave the unlocker running.",
+        "This signed build cannot load extra third-party DLL plugins; use the unsigned unlockfps_nc.exe instead if you need DLL loading.",
+        "Settings (including the game path) are stored in fps_config.json under Scoop's persist directory; uninstalling keeps it unless --purge is used."
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/34736384/genshin-fps-unlock/releases/download/v$version/unlockfps_nc_signed.exe"
+            }
+        }
+    }
+}
